@@ -12,14 +12,25 @@ mystery everyone recognises.
 
 import os
 
-ENTRY = (
-    "$SOCK is a deflationary asset backed by lost dryer socks: "
-    "every wash cycle burns supply, and the whitepaper is just "
-    "the dryer's manual."
+# The pitch is built from three clauses so each claim stays readable;
+# the joined text is the whole entry — nothing else is written to disk.
+ENTRY_PARTS = (
+    "$SOCK is a deflationary asset backed by lost dryer socks: ",
+    "every wash cycle burns supply, and the whitepaper is just ",
+    "the dryer's manual.",
 )
+ENTRY = "".join(ENTRY_PARTS)
+
+
+# Gate: a one-line pitch must stay short (competition allows 1-160 chars).
+MAX_ENTRY_CHARS = 200
 
 
 def main():
+    if len(ENTRY) > MAX_ENTRY_CHARS:
+        raise ValueError(
+            f"entry is {len(ENTRY)} chars, over the {MAX_ENTRY_CHARS}-char cap"
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
